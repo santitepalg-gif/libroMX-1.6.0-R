@@ -1,49 +1,30 @@
-
 name: Build Libro MX
 
 on:
   push:
-    branches:
-      - main
-      - master
-  pull_request:
-    branches:
-      - main
-      - master
+    branches: [ main, master ]
   workflow_dispatch:
-
-permissions:
-  contents: read
 
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Descargar repositorio
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Configurar Java 17
-        uses: actions/setup-java@v4
+      - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: 17
 
-      - name: Configurar Gradle
-        uses: gradle/actions/setup-gradle@v3
+      - uses: gradle/actions/setup-gradle@v3
         with:
-          gradle-version: '8.1.1'
+          gradle-version: 8.1.1
 
-      - name: Compilar mod
+      - name: Compilar
         run: gradle build --no-daemon --stacktrace
 
-      - name: Comprobar archivos compilados
-        run: ls -lah build/libs/
-
-      - name: Subir archivo JAR
+      - name: Subir jar
         uses: actions/upload-artifact@v4
         with:
-          name: LibroMX-1.6.0-Forge-1.20.1
-          path: build/libs/*.jar
-          if-no-files-found: error
-          retention-days: 14
+          name: libromx-jar
+          path: build/libs/libromx-*.jar
